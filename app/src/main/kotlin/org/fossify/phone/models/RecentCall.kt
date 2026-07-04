@@ -18,7 +18,7 @@ data class RecentCall(
     val duration: Int,
     val type: Int,
     val simID: Int,
-    val simColor: Int,
+    val simColor: Int = 0,
     val specificNumber: String,
     val specificType: String,
     val isUnknownNumber: Boolean,

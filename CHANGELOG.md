@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Fixed call-history import failing with "Invalid file format" for files exported by older/Simple Mobile Tools versions (unknown fields are now ignored and missing SIM color falls back to a default) ([#636])
 
 ## [1.11.1] - 2026-02-01
 ### Changed
@@ -269,6 +271,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#594]: https://github.com/FossifyOrg/Phone/issues/594
 [#628]: https://github.com/FossifyOrg/Phone/issues/628
 [#631]: https://github.com/FossifyOrg/Phone/issues/631
+[#636]: https://github.com/FossifyOrg/Phone/issues/636
 [#645]: https://github.com/FossifyOrg/Phone/issues/645
 [#696]: https://github.com/FossifyOrg/Phone/issues/696
 

@@ -411,7 +411,8 @@ class SettingsActivity : SimpleActivity() {
                 inputStream.bufferedReader().readText()
             }
 
-            val objects = Json.decodeFromString<List<RecentCall>>(jsonString)
+            val objects = Json { ignoreUnknownKeys = true }
+                .decodeFromString<List<RecentCall>>(jsonString)
 
             if (objects.isEmpty()) {
                 toast(R.string.no_entries_for_importing)
