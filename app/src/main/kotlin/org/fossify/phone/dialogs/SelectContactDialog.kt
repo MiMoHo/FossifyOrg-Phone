@@ -98,7 +98,7 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
         val adapter = binding.selectContactList.adapter as? ContactsAdapter
         var contactsToShow = contacts
         if (query.isNotEmpty()) {
-            contactsToShow = contacts.filter { it.name.contains(query, true) }
+            contactsToShow = contacts.filter { it.getNameToDisplay().contains(query, true) }
         }
         checkPlaceholderVisibility(contactsToShow)
 
