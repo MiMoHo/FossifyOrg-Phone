@@ -57,8 +57,13 @@ fun Activity.startContactDetailsIntent(contact: Contact) {
         ensureBackgroundThread {
             val lookupKey =
                 SimpleContactsHelper(this).getContactLookupKey((contact).rawId.toString())
-            val publicUri =
+            val publicUri = if (lookupKey.isNotEmpty()) {
                 Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_LOOKUP_URI, lookupKey)
+            } else {
+                Uri.withAppendedPath(
+                    ContactsContract.Contacts.CONTENT_URI, contact.contactId.toString()
+                )
+            }
             runOnUiThread {
                 launchViewContactIntent(publicUri)
             }
