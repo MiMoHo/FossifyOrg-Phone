@@ -13,12 +13,14 @@ import org.fossify.commons.extensions.getColorStateList
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.hasPermission
+import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.Converters
 import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.SMT_PRIVATE
 import org.fossify.commons.helpers.VIEW_TYPE_GRID
+import org.fossify.commons.helpers.getProperText
 import org.fossify.commons.models.contacts.Contact
 import org.fossify.commons.views.MyGridLayoutManager
 import org.fossify.commons.views.MyLinearLayoutManager
@@ -199,8 +201,18 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
 
     override fun onSearchQueryChanged(text: String) {
         val fixedText = text.trim().replace("\\s+".toRegex(), " ")
-        val contacts = allContacts.filter {
-            it.name.contains(fixedText, true) || (text.toLongOrNull() != null && it.doesContainPhoneNumber(fixedText))
+        val shouldNormalize = fixedText.normalizeString() == fixedText
+        val contacts = allContacts.filter { contact ->
+            getProperText(contact.getNameToDisplay(), shouldNormalize).contains(fixedText, true) ||
+                getProperText(contact.nickname, shouldNormalize).contains(fixedText, true) ||
+                (fixedText.toLongOrNull() != null && contact.doesContainPhoneNumber(fixedText, true)) ||
+                contact.emails.any { it.value.contains(fixedText, true) } ||
+                contact.addresses.any { getProperText(it.value, shouldNormalize).contains(fixedText, true) } ||
+                contact.IMs.any { it.value.contains(fixedText, true) } ||
+                getProperText(contact.notes, shouldNormalize).contains(fixedText, true) ||
+                getProperText(contact.organization.company, shouldNormalize).contains(fixedText, true) ||
+                getProperText(contact.organization.jobPosition, shouldNormalize).contains(fixedText, true) ||
+                contact.websites.any { it.contains(fixedText, true) }
         }.sortedByDescending {
             it.name.startsWith(fixedText, true)
         }.toMutableList() as ArrayList<Contact>
